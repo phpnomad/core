@@ -6,7 +6,10 @@ use Generator;
 use PHPNomad\Core\Bootstrap\CoreInitializer;
 use PHPNomad\Core\Facades\Cache;
 use PHPNomad\Core\Facades\Event;
-use PHPNomad\Core\Facades\Rest;
+use PHPNomad\Core\Facades\Template;
+use PHPNomad\Core\Facades\UrlResolver;
+use PHPNomad\Core\Facades\PathResolver;
+use PHPNomad\Core\Facades\InstanceProvider as InstanceProviderFacade;
 use PHPNomad\Core\Strategies\Logger as LoggerStrategy;
 use PHPNomad\Core\Tests\TestCase;
 use PHPNomad\Core\Facades\Logger;
@@ -52,7 +55,10 @@ class CoreInitializerTest extends TestCase
             Logger::instance(),
             Cache::instance(),
             Event::instance(),
-            Rest::instance()
+            Template::instance(),
+            UrlResolver::instance(),
+            PathResolver::instance(),
+            InstanceProviderFacade::instance()
         ], (new CoreInitializer())->getFacades());
     }
 
