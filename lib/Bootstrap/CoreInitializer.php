@@ -14,6 +14,7 @@ use PHPNomad\Core\Strategies\Logger as LoggerStrategy;
 use PHPNomad\Di\Interfaces\CanSetContainer;
 use PHPNomad\Di\Interfaces\HasBindings;
 use PHPNomad\Di\Interfaces\InstanceProvider;
+use PHPNomad\Di\Interfaces\Resetter;
 use PHPNomad\Di\Traits\HasSettableContainer;
 use PHPNomad\Facade\Interfaces\HasFacades;
 use PHPNomad\Loader\Interfaces\HasClassDefinitions;
@@ -70,6 +71,11 @@ final class CoreInitializer implements HasLoadCondition, HasFacades, HasClassDef
     {
         if ($this->container instanceof HasBindings) {
             $this->container->bindFactory(InstanceProvider::class, fn() => new InstanceProviderStrategy($this->container));
+
+            // Hand out the container itself, so a platform integration can reset it between requests.
+            if ($this->container instanceof Resetter) {
+                $this->container->bindFactory(Resetter::class, fn() => $this->container);
+            }
         }
     }
 }
