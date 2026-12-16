@@ -63,6 +63,10 @@ On top of those packages, `core` adds seven static facades for the services you 
 - `PathResolver`: resolve filesystem paths the same way
 - `InstanceProvider`: pull instances out of the DI container statically
 
+## Resetting the container
+
+`CoreInitializer` binds `PHPNomad\Di\Interfaces\Resetter` to the container itself when the container implements it, as `phpnomad/di-container` 1.2 and later do. A platform integration for a long-running host, such as `phpnomad/frankenphp-integration`, resolves `Resetter` and calls `reset()` after each request. Objects that implement `CanReset` then clear their per-request state. Apps do not call it.
+
 ## Documentation
 
 Full documentation lives at [phpnomad.com](https://phpnomad.com), including the bootstrapping guide, the datastore pattern, and per-package references for each of the packages `core` bundles.
